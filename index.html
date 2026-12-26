@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The fifty-thousand-year hour</title>
+<meta name="claude:search" content="A small, strange narrative game in which you are a therapist whose patients are landforms: a tarn, a boulder, a volcano, a sea stack, a fault line and an island that may not exist. You hold a button to say nothing while centuries pass, watching a living contour map for signs there is more to come. After six patients, the landforms ask you to sit still.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A counselling practice for landforms. Sessions last several thousand years.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="room">
+  <header>
+    <h1>The fifty-thousand-year hour</h1>
+    <div>
+      <p>You are a counsellor. Your patients are landforms. They talk slowly, and most of what helps is saying nothing for several centuries.</p>
+      <p id="lease"></p>
+    </div>
+  </header>
+  <nav id="sheets" aria-label="Waiting room"></nav>
+</main>
+
+<main id="session" hidden>
+  <div id="map"><canvas id="land" role="img"></canvas></div>
+  <section id="couch">
+    <div id="bar"><a href="#waiting-room">Waiting room</a><button class="sound" type="button">Sound on</button></div>
+    <div id="talk" aria-live="polite"></div>
+    <div id="controls">
+      <p id="tell"></p>
+      <button id="hush" type="button"><span id="hushfill"></span><b>Say nothing</b><i id="years">Hold</i></button>
+      <div id="asks"></div>
+    </div>
+  </section>
+</main>
+<script src="shared.js"></script>
+<script src="terrain.js"></script>
+<script src="patients.js"></script>
+<script src="session.js"></script>
+</body>
+</html>

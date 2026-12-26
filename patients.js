@@ -1,0 +1,143 @@
+// Everyone in the waiting room.
+//
+// A beat with `wait` is one where the patient has more to say: hold the silence that many
+// years and `deep` comes out. Anything in `asks` interrupts them, and the place goes unnamed.
+// A beat without `wait` is finished: the patient wants an answer, and each ask names its own place.
+//
+// Colours follow the international geological time scale, roughly.
+const PATIENTS = [
+  {
+    id: 'tarn', form: 'tarn', seed: 11, who: 'A tarn', reason: 'Feels shallower lately.',
+    bands: ['#cfe59a', '#bfdc86', '#a9cf78', '#c9d67c', '#e3dc86', '#efd27c', '#f0c070', '#eeb07a', '#f0c4a0', '#f7e3cf'],
+    line: '#6b4a1e', ink: '#14301c', halo: '#eef3c9', field: '#14301c', text: '#eef3c9', accent: '#f0b429',
+    beats: [
+      { say: 'I used to be forty feet deep. I’m told that’s not something one asks about.', wait: 700,
+        deep: 'It’s the silt. A little comes down every spring. Everyone says how nice my edges look.', name: 'Nice Edges',
+        asks: [['How deep are you now?', 'Deep enough. Let’s talk about something else. How are your edges?'], ['You look very well.', 'Yes. That’s what they say about the edges.']] },
+      { say: 'The grasses have been very supportive. They’ve moved in, actually.', wait: 1200,
+        deep: 'I asked how long they were staying and they put down roots. I can’t even be angry. It’s how they answer everything.', name: 'Visiting Grass',
+        asks: [['It’s good to have support.', 'It is. They’re holding me up. They’re holding me up quite a lot.'], ['Have you set boundaries?', 'I had a shoreline.']] },
+      { say: 'Someone walked all day to get to me. They put down their pack, had a good look, and said, “Huh. Smaller than I pictured.”',
+        asks: [['That must have hurt.', 'I’m four feet deep. Things go right to the bottom.', 'Straight to the Bottom'], ['Were they wrong?', 'No. You’re the first to ask me that, instead of telling me I’m beautiful.', 'Not Wrong'], ['What did you reflect?', 'Them. Then the mountain. It’s all I do. People look at me and say what a lovely mountain.', 'Lovely Mountain']] },
+      { say: 'I looked it up. What happens to lakes like me.', wait: 4000,
+        deep: 'You become a meadow. That’s the whole procedure. One summer there are flowers where you were keeping the sky.', name: 'Meadow (Proposed)',
+        asks: [['You shouldn’t look things up.', 'No. I expect you’re right. It’s only that it was me.'], ['And how did that make you feel?', 'Damp.']] },
+    ],
+    close: 'Same time next ice age?', fee: 'One trout, on account.', next: 'In 4,000 years. The patient may be a meadow by then. Bring a blanket.',
+  },
+  {
+    id: 'boulder', form: 'erratic', seed: 30, who: 'A boulder in a wheat field', reason: 'Not from here.',
+    bands: ['#f7dc6f', '#f5d25a', '#f2c84b', '#eebb45', '#d9a5a0', '#cf8f9b', '#c47a94', '#b5668c', '#a2547f', '#8b4370'],
+    line: '#7a4b12', ink: '#3a1230', halo: '#fbeeb4', field: '#5a1f4a', text: '#fdf0c0', accent: '#f5cf4e',
+    beats: [
+      { say: 'I’m not from here. You can tell. Everyone’s very polite about it. They plough around me.', wait: 600,
+        deep: 'I was carried. Two hundred miles, by a glacier. It never once put me down.', name: 'Carried',
+        asks: [['Where are you from originally?', 'North. People always nod when I say north.'], ['Have you tried joining in?', 'With the wheat?']] },
+      { say: 'It said it would be back.', wait: 5000,
+        deep: 'That was fourteen thousand years ago. I’ve stayed exactly where it left me, so it would know where to look.', name: 'Where It Left Me',
+        asks: [['Did it say when?', 'It said soon. It was a glacier. I took that into account.'], ['Perhaps it isn’t coming.', 'I see. And how long have you been a counsellor?']] },
+      { say: 'The farmer’s dog sits on me in the evenings.',
+        asks: [['What is that like?', 'Warm. For about one square foot.', 'One Warm Foot'], ['Do you tell the dog things?', 'Everything. There have been forty of them now. Not one has said a word.', 'Forty Good Dogs'], ['Does the dog know you’re sad?', 'He thinks I’m a hill. I haven’t corrected him. I’ve been standing up straighter.', 'Technically a Hill']] },
+      { say: 'There was some meltwater last spring, and I thought, well.', wait: 2200,
+        deep: 'It was only snow. But I’d already worked out what I was going to say. I was going to say, look, I kept the scratches.', name: 'Kept the Scratches',
+        asks: [['You got your hopes up.', 'By about a millimetre. Frost heave.'], ['Snow can be lovely.', 'It’s like meeting someone’s cousin.']] },
+    ],
+    close: 'I’ll be here.', fee: 'Eleven stones, brought up by the plough. The patient insists they are not relatives.', next: 'Any time. The patient has never once been late, or anywhere.',
+  },
+  {
+    id: 'volcano', form: 'volcano', seed: 8, who: 'A volcano', reason: 'Referred by the neighbours.',
+    bands: ['#5bb8b0', '#9ed0a0', '#cfdc93', '#f3d98b', '#f6bf73', '#f39d5f', '#ea7850', '#dc5545', '#c43a3e', '#8f2436'],
+    line: '#5a1a14', ink: '#3b0a12', halo: '#ffe6c4', field: '#b3222e', text: '#fff1dc', accent: '#ffd166',
+    beats: [
+      { say: 'They’d like me to talk about my anger. I want it noted that I came voluntarily.', wait: 500,
+        deep: 'I wasn’t angry. I was full. There isn’t a word for that, so they ring the airport.', name: 'Not Angry, Full',
+        asks: [['Let’s talk about your anger.', 'There it is.'], ['Try counting to ten.', 'I got to eighteen hundred last time. Everyone moved in.']] },
+      { say: 'They grow pistachios on my worst days.', wait: 1500,
+        deep: 'You lose a whole hillside in front of everybody. Then, four hundred years on, a man holds up a nut and says he can taste you in it. And he’s so happy.', name: 'Pistachio Slope',
+        asks: [['That sounds like growth.', 'It’s pistachios. I just said it was pistachios.'], ['Are they good pistachios?', 'They’re excellent. That is not what I came to say.']] },
+      { say: 'I’m covered in instruments now. If I so much as sigh, somebody’s telephone goes off.',
+        asks: [['What do you wish they’d hear?', 'I hum. It’s right there in the data. They’ve filed it under tremor.', 'Filed Under Tremor'], ['Does it feel like being cared for?', 'No. Well. There’s a woman who sits up all night with me. She brings soup. Yes, a bit.', 'Soup at Night'], ['Go on. Sigh.', 'Thank you. That’s the airport closed.', 'Airport Closed', 'plume']] },
+      { say: 'My cousin’s dormant. Everyone says how well she’s doing.', wait: 6000,
+        deep: 'What they mean is that they’d love me more if they thought I’d finished. But they still build the bedrooms on the side that faces me.', name: 'Bedrooms Facing',
+        asks: [['Do you envy her?', 'She has a gift shop. In the crater. I envy her nothing.'], ['Could you be a little dormant?', 'Could you?']] },
+    ],
+    close: 'I feel lighter. You may want to go home by the coast road.', fee: 'Fine ash, delivered to your car.', next: 'The patient will let you know. Everyone will know.',
+  },
+  {
+    id: 'stack', form: 'stack', seed: 21, who: 'A sea stack', reason: 'Recently separated from a cliff.',
+    bands: ['#2b6fb0', '#4a8cc4', '#7db2d8', '#aed3e6', '#f3b6c0', '#ee9aac', '#e67f98', '#d96484', '#c24d72', '#a33a5e'],
+    line: '#1b2f63', ink: '#14204f', halo: '#ffe3e6', field: '#1f2f7a', text: '#ffe3e6', accent: '#ff9db0',
+    beats: [
+      { say: 'We’re still very close, the cliff and I. Eleven metres.', wait: 800,
+        deep: 'There used to be an arch. People got engaged under it. Nobody tells you the arch is the part that’s leaving.', name: 'The Arch (Site Of)',
+        asks: [['It’s healthy to have space.', 'It’s eleven metres. I know what it is. I was there for every one.'], ['Whose decision was it?', 'I’d say it was mutual erosion.']] },
+      { say: 'The sea’s been wonderful. A really good listener.', wait: 1800,
+        deep: 'The sea did this. I know the sea did this. But it comes round twice a day, and it’s so attentive.', name: 'Twice a Day',
+        asks: [['I’m glad you have someone.', 'Yes. Well. It has everyone.'], ['What do you two talk about?', 'My base, mostly.']] },
+      { say: 'I have puffins now.',
+        asks: [['Did you want puffins?', 'I wanted to be somebody who’d be fine with puffins.', 'Fine with Puffins'], ['What does the cliff have?', 'A car park.', 'Car Park'], ['How many?', 'Four hundred. It’s never quiet. Some days I can’t hear the gap at all.', 'Can’t Hear the Gap']] },
+      { say: 'I’ve been getting thinner. People say it suits me. They come out in boats to say it.', wait: 3500,
+        deep: 'On a still day I can hear the grass on the other side. It’s the same grass. We were one field.', name: 'One Field',
+        asks: [['Are you eating?', 'I’m being eaten. It’s a different thing.'], ['It does suit you.', 'Thank you. That’ll be on the boat’s recording as well.']] },
+    ],
+    close: 'I should get back. I say that. I can’t, obviously.', fee: 'A puffin. You did not agree to this.', next: 'Before the next big storm, if that suits the storm.',
+  },
+  {
+    id: 'plates', form: 'fault', seed: 44, who: 'Two plates, one appointment', reason: 'Moving in different directions.',
+    bands: ['#8fd0c0', '#74c2b4', '#5bb0a6', '#e7a977', '#e09461', '#d67f50', '#c76b45', '#b0573d', '#964736', '#7a3a30'],
+    line: '#3c1f1a', ink: '#23110f', halo: '#fbe2c8', field: '#0f4f4a', text: '#fbe7d2', accent: '#f2a365',
+    beats: [
+      { say: [['West', 'We just feel we’ve drifted.'], ['East', 'You’ve drifted. I’ve been going the other way.']], wait: 600,
+        deep: [['West', 'It’s five centimetres a year. I’m told that’s storming off.'], ['East', 'It adds up.']], name: 'Storming Off',
+        asks: [['Who’d like to start?', [['West', 'I would.'], ['East', 'It’s always west who starts.']]], ['Tell me how you met.', [['East', 'We’ve always been touching.'], ['West', 'That isn’t the same as meeting.']]]] },
+      { say: [['East', 'We don’t argue. Ask anyone.']], wait: 1400,
+        deep: [['West', 'We haven’t argued since 1906.'], ['East', 'I think about it every day.'], ['West', '...So do I.']], name: 'We Don’t Argue',
+        asks: [['That’s wonderful.', [['East', 'Yes. The whole city says so. They say it very quietly.']]], ['Is something building up?', [['West', 'No.'], ['East', 'No.'], ['West', 'Did you feel that?']]]] },
+      { say: [['West', 'There’s a fence that goes across us. It used to be straight.'], ['East', 'It was a lovely fence.']],
+        asks: [['What happened to it?', [['East', 'One morning half of it was beside a different cow.']], 'A Different Cow'], ['Who looks after it?', [['West', 'I mend my half.'], ['East', 'I mend mine. We’ve never discussed it.'], ['West', 'We’ve never missed a year.']], 'Never Missed a Year'], ['Would you straighten it?', [['East', 'I’d have to go back.'], ['West', 'So would I.'], ['East', 'Well, that’s one thing.']], 'That’s One Thing']] },
+      { say: [['East', 'A friend said it’d be easier if one of us just went under.']], wait: 7000,
+        deep: [['West', 'My brother did that. Subducted. You never hear from him.'], ['East', 'I’d rather grind.'], ['West', 'I’d rather grind, too.']], name: 'Rather Grind',
+        asks: [['Compromise is healthy.', [['West', 'Four hundred miles down, it isn’t.']]], ['Which of you would it be?', [['East', 'Don’t answer that.'], ['West', 'I wasn’t going to.'], ['East', 'You leaned.']]]] },
+    ],
+    close: [['West', 'Same time next year?'], ['East', 'It’ll be a different place next year.']], fee: 'Half a fence each.', next: 'Next year, five centimetres to the left.',
+  },
+  {
+    id: 'pencil', form: 'phantom', seed: 63, who: 'No one is booked for this slot', reason: 'It’s in the diary, though. In pencil.',
+    bands: ['#cfe3ee', '#c3dbe9', '#b7d3e4', '#e9e2f2', '#ded3ec', '#d2c3e5', '#c5b2dd', '#b8a1d4', '#aa90ca', '#9c80bf'],
+    line: '#7f9fb8', ink: '#2c3f6b', halo: '#e8f1f6', field: '#dcd0eb', text: '#2a2358', accent: '#5b3fa0',
+    beats: [
+      { say: 'Sorry. Is this a bad time? I can be not here.', wait: 900,
+        deep: 'I was on the charts for more than a hundred years. In the Coral Sea. Fifteen miles long. I had an outline.', name: 'Had an Outline',
+        asks: [['Hello? Is someone there?', 'That’s rather what I came about.'], ['Please, take a seat.', 'I’m in it. It’s all right. People do that.']] },
+      { say: 'In 2012 a ship came out to see me.', wait: 2000,
+        deep: 'They sailed through the middle. They were very nice about it. They took a sounding and I was thirteen hundred metres of water.', name: 'Sailed Through',
+        asks: [['It must be nice to have visitors.', 'It was. It was really nice, right up until they arrived.'], ['What did they find?', 'Yes, that was their question too.']] },
+      { say: 'What have you got down for me? On the form.',
+        asks: [['An island.', '...Could you go over that in pen?', 'An Island'], ['Existence doubtful.', 'E.D. Yes, that was the abbreviation. It’s nice when somebody knows it.', 'Known As E.D.'], ['What would you like me to put?', 'A small beach. Nobody has to go.', 'Small Beach']] },
+      { say: 'The others in your waiting room all have something underneath.', wait: 9000,
+        deep: 'I’ve been trying to think what’s underneath me, and I believe it’s you. You’ve been sitting here nine thousand years, waiting for somebody who isn’t here to finish. That’s bedrock.', name: 'You',
+        asks: [['Everyone has something underneath.', 'You’re kind. You’re talking to a chair, but you’re kind.'], ['I think our time is up.', 'It was up in 2012. I appreciated the extra.']] },
+    ],
+    close: 'The chair is empty. It was always empty. There is sand on it.', stage: true, fee: 'Paid in full, by an unknown party, in 1876.', next: 'The diary has been rubbed out here, more than once.',
+  },
+];
+
+// The seventh appointment. It opens once the other six have been seen, and it is about you.
+// `f` holds what you actually did: places named per patient, and how often you have just moved.
+const YOU = {
+  id: 'you', form: 'you', seed: 5, who: 'The counsellor', reason: 'Nobody has asked how you are.',
+  bands: PATIENTS[0].bands.map((_, i) => PATIENTS[(i * 5 + 2) % 6].bands[i]),
+  line: '#1a1020', ink: '#1a1020', halo: '#ffffff', field: '#ffffff', text: '#1a1020', accent: '#c4122f',
+  intro: 'All six of them have come in together, and the only chair left is yours. They won’t be asking you anything. Take your hands off everything, and don’t move.',
+  turns: [
+    { who: 'The boulder', say: f => f.named.boulder === 4 ? ['You let me finish. That’s only happened once before, and that was ice.', 'Let It Finish'] : ['You cut in on me. I’d been working up to that for fourteen thousand years. It’s all right. I’ve waited for you as well.', 'Cut In'] },
+    { who: 'The tarn', say: () => ['I’ve been reflecting you this whole time. You look like somebody looking at something else.', 'Something Else'] },
+    { who: 'The volcano', say: f => f.moves > 2 ? [`You’ve twitched ${f.moves} times since you sat down. I’m not criticising. That’s how mine start.`, 'Early Tremors'] : ['You’re very still. That’s what they said about me, the week before.', 'The Week Before'] },
+    { who: 'The sea stack', say: () => ['Whoever it was you came apart from, you still face them. We can all see it from here.', 'Still Facing Them'] },
+    { who: 'The plates', say: () => ['You’ve moved since you came in. Everyone has. It’s only that we can feel it.', 'Moved Since'] },
+    { who: 'No one', say: () => ['I did say there was something underneath. I’d like it in writing that I looked, and there was.', 'Existence Confirmed'] },
+  ],
+  moved: ['You moved. It’s all right. They’ve all moved, at one time or another.', 'You moved again. The tarn rippled, out of politeness.', 'That was a small one. The volcano nodded.', 'You moved. The plates felt it, but they won’t say anything.', 'You moved. They have until the sun goes out.'],
+  close: 'They get up, which takes a while. Somebody has left the light on for you.',
+  fee: 'Everything they paid you. They’d like it back.', next: 'They have you down for a Thursday. They didn’t say which era.',
+};
